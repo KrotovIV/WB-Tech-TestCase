@@ -19,7 +19,7 @@ class ServiceResult:
 
     @classmethod
     def failure(cls, error: str = None, status_code: int = 400):
-        return cls(success=True, error=error, status_code=status_code)
+        return cls(success=False, error=error, status_code=status_code)
 
     def to_response(self) -> Dict:
         if self.success:
@@ -40,6 +40,6 @@ class BaseService(ABC):
     """
 
     @abstractmethod
-    def execute(self, *args, **kwarts) -> ServiceResult:
+    def execute(self, *args, **kwargs) -> ServiceResult:
         """Метод для выполнения бизнес-логики"""
         pass

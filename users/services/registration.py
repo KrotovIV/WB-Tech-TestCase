@@ -1,8 +1,18 @@
 from .base import BaseService, ServiceResult
+from ..serializers.user_registration import UserRegistrationSerializer
 
 
 class UserRegistrationService(BaseService):
-    def execute(self, *args, **kwarts) -> ServiceResult:
+    def execute(self, data) -> ServiceResult:
+
+        # валидация данных
+        print(data)
+        serializer = UserRegistrationSerializer(data=data)
+        if not serializer.is_valid():
+            return ServiceResult.failure(
+                error=serializer.errors,
+            )
+
         # заглушка
         return ServiceResult.success(
             {

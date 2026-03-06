@@ -28,7 +28,6 @@ class UsersRegistrationView(APIView):
         self.registration_service = UserRegistrationService()
 
     def post(self, request):
-
         result = self.registration_service.execute(request.data)
 
         return Response(
