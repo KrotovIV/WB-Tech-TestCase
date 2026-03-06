@@ -3,7 +3,7 @@ from ..serializers.user_registration import UserRegistrationSerializer
 
 
 class UserRegistrationService(BaseService):
-    def execute(self, data) -> ServiceResult:
+    def execute_body(self, data) -> ServiceResult:
 
         # валидация данных
         print(data)

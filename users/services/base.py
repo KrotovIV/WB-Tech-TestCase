@@ -39,7 +39,19 @@ class BaseService(ABC):
     Абстрактный базовый класс для сервисов
     """
 
-    @abstractmethod
     def execute(self, *args, **kwargs) -> ServiceResult:
+        """
+            Обработка ошибок и вызов execute_body()
+        """
+        try:
+            result = self.execute_body(*args, **kwargs)
+            return result
+        except Exception as e:
+            return ServiceResult.failure(
+                error=e
+            )
+
+    @abstractmethod
+    def execute_body(self, *args, **kwargs) -> ServiceResult:
         """Метод для выполнения бизнес-логики"""
         pass
