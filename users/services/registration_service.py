@@ -1,5 +1,5 @@
 from .base import BaseService, ServiceResult
-from ..serializers.user_registration import UserRegistrationSerializer
+from ..serializers.user_registration_serializer import UserRegistrationSerializer
 
 
 class UserRegistrationService(BaseService):
