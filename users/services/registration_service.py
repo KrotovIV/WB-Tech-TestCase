@@ -1,5 +1,5 @@
 from .base import BaseService, ServiceResult
-from ..serializers.user_registration_serializer import UserRegistrationSerializer
+from ..serializers import UserRegistrationSerializer
 from django.contrib.auth import get_user_model
 
 User = get_user_model()

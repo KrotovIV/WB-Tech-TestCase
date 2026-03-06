@@ -1,7 +1,7 @@
 from rest_framework.views import APIView
 from rest_framework.response import Response
 
-from ..services.registration_service import UserRegistrationService
+from ..services import UserRegistrationService
 
 
 class UsersRegistrationView(APIView):
