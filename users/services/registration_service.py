@@ -1,22 +1,35 @@
 from .base import BaseService, ServiceResult
 from ..serializers.user_registration_serializer import UserRegistrationSerializer
+from django.contrib.auth import get_user_model
+
+User = get_user_model()
 
 
 class UserRegistrationService(BaseService):
     def execute_body(self, data) -> ServiceResult:
 
         # валидация данных
-        print(data)
         serializer = UserRegistrationSerializer(data=data)
         if not serializer.is_valid():
             return ServiceResult.failure(
                 error=serializer.errors,
             )
 
-        # заглушка
+        # добавление пользователя в бд
+        user = User.objects.create_user(
+            username=serializer.validated_data['username'],
+            email=serializer.validated_data['email'],
+            password=serializer.validated_data['password'],
+            first_name=serializer.validated_data['first_name'],
+            last_name=serializer.validated_data['last_name']
+        )
+
+        # возвращение ответа
         return ServiceResult.success(
-            {
-                "message": "registration service is ready",
+            data={
+                "message": "User created successfully",
+                "user_id": user.id,
+                "username": user.username
             },
-            status_code=201
+            status_code=201  # created
         )
