@@ -5,7 +5,7 @@ from rest_framework.permissions import IsAdminUser
 
 class ItemsUpdateView(BaseServiceView):
     """
-    Получение списка товаров
+    Обновление товара
     """
     service_class = ItemUpdateService
     permission_classes = [IsAdminUser]
