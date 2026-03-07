@@ -48,7 +48,7 @@ class BaseService(ABC):
             return result
         except Exception as e:
             return ServiceResult.failure(
-                error=e
+                error=str(e)
             )
 
     @abstractmethod

@@ -1,2 +1,3 @@
 from .user_login_serializer import UserLoginSerializer
 from .user_registration_serializer import UserRegistrationSerializer
+from .user_logout_serializer import UserLogoutSerializer
