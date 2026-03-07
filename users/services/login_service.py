@@ -5,7 +5,7 @@ from rest_framework_simplejwt.tokens import RefreshToken
 
 
 class UserLoginService(BaseService):
-    def execute_body(self, data) -> ServiceResult:
+    def execute_body(self, data=None, user=None, **kwargs) -> ServiceResult:
         # валидация
         serializer = UserLoginSerializer(data=data)
         if not serializer.is_valid():

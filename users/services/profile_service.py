@@ -2,7 +2,7 @@ from .base import BaseService, ServiceResult
 
 
 class UserProfileService(BaseService):
-    def execute_body(self, user) -> ServiceResult:
+    def execute_body(self, data=None, user=None, **kwargs) -> ServiceResult:
 
         data = {
             "id": user.id,

@@ -30,12 +30,9 @@ class BaseServiceView(APIView):
             return self.http_method_not_allowed(request, *args, **kwargs)
         return super().dispatch(request, *args, **kwargs)
 
-    def execute_service(self, data=None, user=None):
+    def execute_service(self, data=None, user=None, **kwargs):
         """Общий метод для выполнения сервиса"""
-        if data:
-            result = self.service.execute(data)
-        else:
-            result = self.service.execute(user)
+        result = self.service.execute(user=user, data=data, **kwargs)
 
         return Response(
             data=result.to_response(),
@@ -44,8 +41,8 @@ class BaseServiceView(APIView):
 
     def post(self, request):
         """Обработка POST-запросов"""
-        return self.execute_service(data=request.data)
+        return self.execute_service(data=request.data, user=request.user)
 
     def get(self, request):
         """Обработка GET-запросов"""
-        return self.execute_service(user=request.user)
+        return self.execute_service(data=request.data, user=request.user)

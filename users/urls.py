@@ -7,5 +7,6 @@ urlpatterns = [
     path('login/', UsersLoginView.as_view()),
     path('profile/', UserProfileView.as_view()),
     path('logout/', UsersLogoutView.as_view()),
-    path('token/refresh/', TokenRefreshView.as_view())
+    path('token/refresh/', TokenRefreshView.as_view()),
+    path('balance/topup/', TransactionView.as_view())
 ]

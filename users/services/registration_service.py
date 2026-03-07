@@ -6,7 +6,7 @@ User = get_user_model()
 
 
 class UserRegistrationService(BaseService):
-    def execute_body(self, data) -> ServiceResult:
+    def execute_body(self, data=None, user=None, **kwargs) -> ServiceResult:
 
         # валидация данных
         serializer = UserRegistrationSerializer(data=data)
