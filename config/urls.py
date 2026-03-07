@@ -7,6 +7,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('users/', include('users.urls')),
     path('items/', include('items.urls')),
+    path('cart/', include('cart.urls')),
 
     # docs
     path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
