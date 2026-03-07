@@ -24,7 +24,8 @@ INSTALLED_APPS = [
     'rest_framework',
 
     'users',
-    'items'
+    'items',
+    'cart'
 ]
 
 MIDDLEWARE = [

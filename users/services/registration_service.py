@@ -1,6 +1,7 @@
 from base.base_service import BaseService, ServiceResult
 from ..serializers import UserRegistrationSerializer
 from django.contrib.auth import get_user_model
+from cart.models import Cart
 
 User = get_user_model()
 
@@ -23,6 +24,8 @@ class UserRegistrationService(BaseService):
             first_name=serializer.validated_data['first_name'],
             last_name=serializer.validated_data['last_name']
         )
+
+        Cart.objects.create(user=user)
 
         # возвращение ответа
         return ServiceResult.success(
