@@ -1,5 +1,5 @@
 from ..services import UserRegistrationService
-from .base_service_view import BaseServiceView
+from base.base_service_view import BaseServiceView
 
 
 class UsersRegistrationView(BaseServiceView):

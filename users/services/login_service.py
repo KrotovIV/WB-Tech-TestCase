@@ -1,4 +1,4 @@
-from .base import BaseService, ServiceResult
+from base.base_service import BaseService, ServiceResult
 from ..serializers import UserLoginSerializer
 from django.contrib.auth import authenticate
 from rest_framework_simplejwt.tokens import RefreshToken

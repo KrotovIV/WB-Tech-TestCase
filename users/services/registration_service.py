@@ -1,4 +1,4 @@
-from .base import BaseService, ServiceResult
+from base.base_service import BaseService, ServiceResult
 from ..serializers import UserRegistrationSerializer
 from django.contrib.auth import get_user_model
 

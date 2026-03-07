@@ -1,4 +1,4 @@
-from .base import BaseService, ServiceResult
+from base.base_service import BaseService, ServiceResult
 
 
 class UserProfileService(BaseService):

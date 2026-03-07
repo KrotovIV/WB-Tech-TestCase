@@ -1,6 +1,6 @@
 from rest_framework.views import APIView
 from rest_framework.response import Response
-from ..users.services import BaseService
+from .base_service import BaseService
 from typing import List, Any
 
 
