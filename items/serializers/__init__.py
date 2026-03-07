@@ -1,2 +1,3 @@
 from .item_create_serializer import ItemCreateSerializer
 from .item_list_serializer import ItemListSerializer
+from .item_update_serializer import ItemUpdateSerializer

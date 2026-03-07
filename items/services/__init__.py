@@ -1,2 +1,3 @@
 from .items_list_service import ItemListService
 from .item_create_service import ItemCreateService
+from .item_update_service import ItemUpdateService
