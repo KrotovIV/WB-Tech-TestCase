@@ -3,4 +3,5 @@ from .views import *
 
 urlpatterns = [
     path('create/', CreateOrderView.as_view()),
+    path('list/', OrderListView.as_view()),
 ]
