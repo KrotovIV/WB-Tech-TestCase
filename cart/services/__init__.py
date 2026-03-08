@@ -1,3 +1,4 @@
 from .add_item_service import AddItemService
 from .cart_list_service import CartListService
 from .update_cart_item_service import UpdateCartItemService
+from .remove_item_service import RemoveItemService

@@ -1,3 +1,4 @@
 from .add_item_serializer import AddItemSerializer
 from .cart_items_list_serializer import CartItemsListSerializer
 from .update_cart_item_serializer import UpdateCartItemSerializer
+from .remove_item_serializer import RemoveItemSerializer
