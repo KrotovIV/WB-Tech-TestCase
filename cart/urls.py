@@ -3,5 +3,6 @@ from .views import *
 
 urlpatterns = [
     path('add/', AddItemView.as_view()),
+    path('update/', UpdateCartItemView.as_view()),
     path('', CartListView.as_view()),  # /cart/
 ]
