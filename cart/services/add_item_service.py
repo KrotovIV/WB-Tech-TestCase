@@ -23,6 +23,12 @@ class AddItemService(BaseService):
         except Item.DoesNotExist:
             return ServiceResult.failure(error="Item not found")
 
+        # проверка на наличие в корзине
+        if self.item_already_exists(cart, item):
+            return ServiceResult.failure(
+                error=f"Item '{item.name}' is already in your cart. Please update quantity instead.",
+            )
+
         CartItem.objects.create(
             cart=cart,
             item=item,
@@ -34,3 +40,9 @@ class AddItemService(BaseService):
                 "message": "item added to cart successfully",
             },
         )
+
+    def item_already_exists(self, cart, item):
+        return CartItem.objects.filter(
+            cart=cart,
+            item=item
+        ).first()
