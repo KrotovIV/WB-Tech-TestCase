@@ -10,6 +10,12 @@ class User(AbstractUser):
         verbose_name="Баланс"
     )
 
+    # Добавляем уникальность для email
+    email = models.EmailField(
+        unique=True,
+        verbose_name="Email"
+    )
+
     class Meta:
         db_table = 'users'
         verbose_name = "Пользователь"
@@ -28,3 +34,7 @@ class Transaction(models.Model):
 
     class Meta:
         ordering = ['-timestamp']  # сортировка по дате
+
+    def __str__(self):
+        """Строковое представление транзакции"""
+        return f"{self.user.username} - {self.amount} - {self.timestamp}"

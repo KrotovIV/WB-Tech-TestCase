@@ -1,7 +1,9 @@
 from base.base_service import BaseService, ServiceResult
 from ..serializers import UserLoginSerializer
-from django.contrib.auth import authenticate
+from django.contrib.auth import get_user_model
 from rest_framework_simplejwt.tokens import RefreshToken
+
+User = get_user_model()
 
 
 class UserLoginService(BaseService):
@@ -16,20 +18,16 @@ class UserLoginService(BaseService):
         username = serializer.validated_data['username']
         password = serializer.validated_data['password']
 
-        user = authenticate(username=username, password=password)
+        # Проверяем учетные данные и статус пользователя
+        auth_result = self.authenticate_user(username, password)
 
-        if not user:
+        if not auth_result['success']:
             return ServiceResult.failure(
-                error='Wrong username or password',
-                status_code=401
+                error=auth_result['error'],
+                status_code=auth_result['status_code']
             )
 
-        if not user.is_active:
-            return ServiceResult.failure(
-                error='User is deactivated',
-                status_code=403
-            )
-
+        user = auth_result['user']
         refresh = RefreshToken.for_user(user)
 
         return ServiceResult.success(
@@ -41,3 +39,39 @@ class UserLoginService(BaseService):
                 }
             }
         )
+
+    def authenticate_user(self, username, password):
+        """
+        Кастомная аутентификация с разделением ошибок:
+        - Неверный логин/пароль -> 401
+        - Неактивный пользователь -> 403
+        """
+        try:
+            user = User.objects.get(username=username)
+        except User.DoesNotExist:
+            return {
+                'success': False,
+                'error': 'Wrong username or password',
+                'status_code': 401
+            }
+
+        # Проверяем активность пользователя
+        if not user.is_active:
+            return {
+                'success': False,
+                'error': 'User is deactivated',
+                'status_code': 403
+            }
+
+        # Проверяем пароль
+        if not user.check_password(password):
+            return {
+                'success': False,
+                'error': 'Wrong username or password',
+                'status_code': 401
+            }
+
+        return {
+            'success': True,
+            'user': user
+        }
