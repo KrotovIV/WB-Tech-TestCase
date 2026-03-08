@@ -93,7 +93,7 @@ def doc_parameters(
 
 def doc_response(
     response_data: Dict[str, Union[type, OpenApiTypes,
-                                   Type[serializers.Serializer]]] = None,
+                                   Type[serializers.Serializer], list, dict]] = None,
     status_code: int = 200,
     description: str = "Успешный ответ"
 ):
@@ -102,44 +102,77 @@ def doc_response(
 
     Args:
         response_data: Словарь с описанием полей ответа
-                      { 'имя_поля': тип }
+                      { 'имя_поля': тип или структура }
         status_code: HTTP статус код ответа
         description: Описание ответа
 
     Пример:
         @doc_response({
-            'id': int,
-            'name': str
+            'items': [{'cart': int, 'item': int, 'quantity': int}]
         })
     """
+    def create_serializer_from_dict(data_dict: Dict, serializer_name: str = 'DynamicSerializer'):
+        """Рекурсивно создает сериализатор из словаря"""
+        attrs = {
+            '__module__': 'base.document_decorators',
+            'Meta': type('Meta', (), {'ref_name': None})
+        }
+
+        for field_name, field_value in data_dict.items():
+            if isinstance(field_value, dict):
+                # Если значение - словарь, создаем вложенный сериализатор
+                nested_serializer = create_serializer_from_dict(
+                    field_value,
+                    f'{serializer_name}_{field_name}'
+                )
+                attrs[field_name] = nested_serializer()
+            elif isinstance(field_value, list) and len(field_value) > 0:
+                # Если значение - список, обрабатываем как список
+                list_item = field_value[0]
+                if isinstance(list_item, dict):
+                    # Создаем сериализатор для элементов списка
+                    item_serializer = create_serializer_from_dict(
+                        list_item,
+                        f'{serializer_name}_{field_name}_item'
+                    )
+                    attrs[field_name] = serializers.ListField(
+                        child=item_serializer()
+                    )
+                else:
+                    # Простой список (строки, числа и т.д.)
+                    field_class = get_field_class(list_item)
+                    attrs[field_name] = serializers.ListField(
+                        child=field_class()
+                    )
+            else:
+                # Простое поле
+                field_class = get_field_class(field_value)
+                attrs[field_name] = field_class()
+
+        return type(serializer_name, (serializers.Serializer,), attrs)
+
+    def get_field_class(field_type):
+        """Определяет класс поля по типу"""
+        if field_type == int:
+            return serializers.IntegerField
+        elif field_type == str:
+            return serializers.CharField
+        elif field_type == float:
+            return serializers.FloatField
+        elif field_type == bool:
+            return serializers.BooleanField
+        elif hasattr(field_type, '__bases__') and serializers.Serializer in field_type.__bases__:
+            return field_type
+        else:
+            return serializers.CharField
+
     def decorator(view_func):
         if response_data:
             # Создаем динамический сериализатор для ответа
-            attrs = {
-                '__module__': 'base.document_decorators',
-                # Предотвращаем конфликты имен
-                'Meta': type('Meta', (), {'ref_name': None})
-            }
-
-            for field_name, (field_type) in response_data.items():
-                if field_type == int:
-                    field_class = serializers.IntegerField
-                elif field_type == str:
-                    field_class = serializers.CharField
-                elif field_type == float:
-                    field_class = serializers.FloatField
-                elif field_type == bool:
-                    field_class = serializers.BooleanField
-                elif hasattr(field_type, '__bases__') and serializers.Serializer in field_type.__bases__:
-                    attrs[field_name] = field_type()
-                    continue
-                else:
-                    field_class = serializers.CharField  # По умолчанию
-
-                attrs[field_name] = field_class()
-
-            ResponseSerializer = type(
-                'DynamicResponseSerializer', (serializers.Serializer,), attrs)
+            ResponseSerializer = create_serializer_from_dict(
+                response_data,
+                'DynamicResponseSerializer'
+            )
 
             extend_kwargs = {
                 'responses': {
