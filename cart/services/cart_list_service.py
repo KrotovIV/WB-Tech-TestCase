@@ -14,7 +14,6 @@ class CartListService(BaseService):
 
         serializer = CartItemsListSerializer(cart_items, many=True)
 
-        # заглушка
         return ServiceResult.success(
             data={
                 "items": serializer.data,
