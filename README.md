@@ -90,6 +90,17 @@ docker compose up --build
 - Запустятся тесты
 - Стартует сервер на http://localhost:8000
 
+### Создание суперпользователя
+
+Для создания суперпользователя (админа) выполните команду:
+```bash
+docker exec -it shop_web python manage.py create_superuser --username <username> --email <email> --password <password> --first_name <first_name> --last_name <last_name>
+```
+Пример
+```bash
+docker exec -it shop_web python manage.py create_superuser --username admin --email admin@yandex.ru --password adminPassword --first_name adminFirstName --last_name adminLastName
+```
+
 ### Документация API
 
 После запуска проекта документация доступна по адресам:
