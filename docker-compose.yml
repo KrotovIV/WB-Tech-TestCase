@@ -21,9 +21,15 @@ services:
   web:
     build: .
     container_name: shop_web
+    # тесты и запуск
     command: >
-      sh -c "python manage.py migrate &&
-             python manage.py runserver 0.0.0.0:8000"
+      sh -c "echo '========== RUNNING TESTS ==========' &&
+           pytest -v --tb=short &&
+           echo '========== TESTS PASSED ==========' &&
+           echo '========== RUNNING MIGRATIONS ==========' &&
+           python manage.py migrate &&
+           echo '========== STARTING SERVER ==========' &&
+           python manage.py runserver 0.0.0.0:8000'"
     volumes:
       - .:/app
       - ./logs:/app/logs
