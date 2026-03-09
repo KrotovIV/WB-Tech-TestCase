@@ -28,8 +28,10 @@ services:
            echo '========== TESTS PASSED ==========' &&
            echo '========== RUNNING MIGRATIONS ==========' &&
            python manage.py migrate &&
-           echo '========== STARTING SERVER ==========' &&
-           python manage.py runserver 0.0.0.0:8000'"
+           echo '===========================' &&
+           echo '✅✅✅ STARTING SERVER ✅✅✅' &&
+           echo '===========================' &&
+           python manage.py runserver 0.0.0.0:8000"
     volumes:
       - .:/app
       - ./logs:/app/logs
