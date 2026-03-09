@@ -1,0 +1,170 @@
+INFO 2026-03-09 09:23:40,585 autoreload 38992 8126307392 Watching for file changes with StatReloader
+INFO 2026-03-09 09:24:00,815 add_item_service 39030 8126307392 Attempting to add item to cart for user: 1
+DEBUG 2026-03-09 09:24:00,815 add_item_service 39030 8126307392 User 1 attempting to add item 1 with amount 2
+DEBUG 2026-03-09 09:24:00,817 add_item_service 39030 8126307392 Checking if item 1 already exists in cart 1
+INFO 2026-03-09 09:24:00,821 add_item_service 39030 8126307392 Successfully added item 'Тестовый товар' (ID: 1) to cart for user 1
+INFO 2026-03-09 09:24:01,056 add_item_service 39030 8126307392 Attempting to add item to cart for user: 2
+DEBUG 2026-03-09 09:24:01,056 add_item_service 39030 8126307392 User 2 attempting to add item 999 with amount 2
+ERROR 2026-03-09 09:24:01,057 add_item_service 39030 8126307392 Item not found with id: 999 for user 2
+INFO 2026-03-09 09:24:01,296 add_item_service 39030 8126307392 Attempting to add item to cart for user: 3
+DEBUG 2026-03-09 09:24:01,297 add_item_service 39030 8126307392 User 3 attempting to add item 2 with amount 2
+DEBUG 2026-03-09 09:24:01,298 add_item_service 39030 8126307392 Checking if item 2 already exists in cart 3
+WARNING 2026-03-09 09:24:01,300 add_item_service 39030 8126307392 Item 'Тестовый товар' (ID: 2) is already in cart for user 3
+INFO 2026-03-09 09:24:01,546 add_item_service 39030 8126307392 Attempting to add item to cart for user: 4
+WARNING 2026-03-09 09:24:01,546 add_item_service 39030 8126307392 Item addition failed validation for user 4: {'id': [ErrorDetail(string='This field is required.', code='required')], 'amount': [ErrorDetail(string='This field is required.', code='required')]}
+INFO 2026-03-09 09:24:01,782 cart_list_service 39030 8126307392 Fetching cart items for user: 5
+DEBUG 2026-03-09 09:24:01,783 cart_list_service 39030 8126307392 Found cart with ID: 5 for user 5
+INFO 2026-03-09 09:24:01,794 cart_list_service 39030 8126307392 Found 0 items in cart for user 5
+DEBUG 2026-03-09 09:24:01,794 cart_list_service 39030 8126307392 Serialized 0 cart items for user 5
+INFO 2026-03-09 09:24:02,032 cart_list_service 39030 8126307392 Fetching cart items for user: 6
+DEBUG 2026-03-09 09:24:02,033 cart_list_service 39030 8126307392 Found cart with ID: 6 for user 6
+INFO 2026-03-09 09:24:02,034 cart_list_service 39030 8126307392 Found 1 items in cart for user 6
+DEBUG 2026-03-09 09:24:02,034 cart_list_service 39030 8126307392 Serialized 1 cart items for user 6
+INFO 2026-03-09 09:24:02,273 cart_list_service 39030 8126307392 Fetching cart items for user: 7
+DEBUG 2026-03-09 09:24:02,274 cart_list_service 39030 8126307392 Found cart with ID: 7 for user 7
+INFO 2026-03-09 09:24:02,275 cart_list_service 39030 8126307392 Found 2 items in cart for user 7
+DEBUG 2026-03-09 09:24:02,275 cart_list_service 39030 8126307392 Serialized 2 cart items for user 7
+INFO 2026-03-09 09:24:02,510 clear_cart_service 39030 8126307392 Attempting to clear cart for user: 8
+DEBUG 2026-03-09 09:24:02,511 clear_cart_service 39030 8126307392 Found cart with ID: 8 for user 8
+DEBUG 2026-03-09 09:24:02,512 clear_cart_service 39030 8126307392 Cart contains 0 items before clearing
+INFO 2026-03-09 09:24:02,513 clear_cart_service 39030 8126307392 Successfully cleared cart for user 8. Deleted 0 items
+INFO 2026-03-09 09:24:02,754 clear_cart_service 39030 8126307392 Attempting to clear cart for user: 9
+DEBUG 2026-03-09 09:24:02,755 clear_cart_service 39030 8126307392 Found cart with ID: 9 for user 9
+DEBUG 2026-03-09 09:24:02,756 clear_cart_service 39030 8126307392 Cart contains 1 items before clearing
+INFO 2026-03-09 09:24:02,756 clear_cart_service 39030 8126307392 Successfully cleared cart for user 9. Deleted 1 items
+INFO 2026-03-09 09:24:03,004 clear_cart_service 39030 8126307392 Attempting to clear cart for user: 10
+DEBUG 2026-03-09 09:24:03,005 clear_cart_service 39030 8126307392 Found cart with ID: 10 for user 10
+DEBUG 2026-03-09 09:24:03,006 clear_cart_service 39030 8126307392 Cart contains 2 items before clearing
+INFO 2026-03-09 09:24:03,007 clear_cart_service 39030 8126307392 Successfully cleared cart for user 10. Deleted 2 items
+INFO 2026-03-09 09:24:03,241 remove_item_service 39030 8126307392 Attempting to remove item from cart for user: 11
+DEBUG 2026-03-09 09:24:03,241 remove_item_service 39030 8126307392 User 11 attempting to remove item 9 from cart
+DEBUG 2026-03-09 09:24:03,242 remove_item_service 39030 8126307392 Checking if item 9 exists in cart 11
+DEBUG 2026-03-09 09:24:03,243 remove_item_service 39030 8126307392 Found cart item with ID: 9 for item 9
+INFO 2026-03-09 09:24:03,244 remove_item_service 39030 8126307392 Successfully removed item 'Тестовый товар' (ID: 9) from cart for user 11
+INFO 2026-03-09 09:24:03,479 remove_item_service 39030 8126307392 Attempting to remove item from cart for user: 12
+DEBUG 2026-03-09 09:24:03,479 remove_item_service 39030 8126307392 User 12 attempting to remove item 999 from cart
+ERROR 2026-03-09 09:24:03,480 remove_item_service 39030 8126307392 Item not found with id: 999 for user 12
+INFO 2026-03-09 09:24:03,714 remove_item_service 39030 8126307392 Attempting to remove item from cart for user: 13
+DEBUG 2026-03-09 09:24:03,714 remove_item_service 39030 8126307392 User 13 attempting to remove item 10 from cart
+DEBUG 2026-03-09 09:24:03,715 remove_item_service 39030 8126307392 Checking if item 10 exists in cart 13
+DEBUG 2026-03-09 09:24:03,717 remove_item_service 39030 8126307392 Item 10 not found in cart 13
+WARNING 2026-03-09 09:24:03,717 remove_item_service 39030 8126307392 Item 'Другой товар' (ID: 10) is not in cart for user 13
+INFO 2026-03-09 09:24:03,949 remove_item_service 39030 8126307392 Attempting to remove item from cart for user: 14
+WARNING 2026-03-09 09:24:03,950 remove_item_service 39030 8126307392 Item removal failed validation for user 14: {'id': [ErrorDetail(string='This field is required.', code='required')]}
+INFO 2026-03-09 09:24:04,184 update_cart_item_service 39030 8126307392 Attempting to update cart item for user: 15
+DEBUG 2026-03-09 09:24:04,185 update_cart_item_service 39030 8126307392 User 15 attempting to update cart item 11 to amount 5
+DEBUG 2026-03-09 09:24:04,186 update_cart_item_service 39030 8126307392 Found cart item with ID: 10 for user 15
+INFO 2026-03-09 09:24:04,187 update_cart_item_service 39030 8126307392 Successfully updated cart item 11 for user 15: amount changed from 3 to 5
+INFO 2026-03-09 09:24:04,421 update_cart_item_service 39030 8126307392 Attempting to update cart item for user: 16
+DEBUG 2026-03-09 09:24:04,422 update_cart_item_service 39030 8126307392 User 16 attempting to update cart item 999 to amount 5
+WARNING 2026-03-09 09:24:04,423 update_cart_item_service 39030 8126307392 Cart item 999 not found for user 16
+INFO 2026-03-09 09:24:04,657 update_cart_item_service 39030 8126307392 Attempting to update cart item for user: 17
+WARNING 2026-03-09 09:24:04,657 update_cart_item_service 39030 8126307392 Cart item update failed validation for user 17: {'new_amount': [ErrorDetail(string='Ensure this value is greater than or equal to 1.', code='min_value')]}
+INFO 2026-03-09 09:24:04,891 update_cart_item_service 39030 8126307392 Attempting to update cart item for user: 18
+WARNING 2026-03-09 09:24:04,891 update_cart_item_service 39030 8126307392 Cart item update failed validation for user 18: {'item_id': [ErrorDetail(string='This field is required.', code='required')], 'new_amount': [ErrorDetail(string='This field is required.', code='required')]}
+INFO 2026-03-09 09:24:05,148 add_item_service 39030 8126307392 Attempting to add item to cart for user: 19
+DEBUG 2026-03-09 09:24:05,149 add_item_service 39030 8126307392 User 19 attempting to add item 13 with amount 2
+DEBUG 2026-03-09 09:24:05,150 add_item_service 39030 8126307392 Checking if item 13 already exists in cart 19
+INFO 2026-03-09 09:24:05,153 add_item_service 39030 8126307392 Successfully added item 'Тестовый товар' (ID: 13) to cart for user 19
+WARNING 2026-03-09 09:24:05,162 log 39030 8126307392 Unauthorized: /cart/add/
+INFO 2026-03-09 09:24:05,399 add_item_service 39030 8126307392 Attempting to add item to cart for user: 20
+WARNING 2026-03-09 09:24:05,399 add_item_service 39030 8126307392 Item addition failed validation for user 20: {'id': [ErrorDetail(string='This field is required.', code='required')], 'amount': [ErrorDetail(string='This field is required.', code='required')]}
+WARNING 2026-03-09 09:24:05,399 log 39030 8126307392 Bad Request: /cart/add/
+INFO 2026-03-09 09:24:05,639 cart_list_service 39030 8126307392 Fetching cart items for user: 21
+DEBUG 2026-03-09 09:24:05,641 cart_list_service 39030 8126307392 Found cart with ID: 21 for user 21
+INFO 2026-03-09 09:24:05,642 cart_list_service 39030 8126307392 Found 1 items in cart for user 21
+DEBUG 2026-03-09 09:24:05,642 cart_list_service 39030 8126307392 Serialized 1 cart items for user 21
+INFO 2026-03-09 09:24:05,886 clear_cart_service 39030 8126307392 Attempting to clear cart for user: 22
+DEBUG 2026-03-09 09:24:05,887 clear_cart_service 39030 8126307392 Found cart with ID: 22 for user 22
+DEBUG 2026-03-09 09:24:05,889 clear_cart_service 39030 8126307392 Cart contains 1 items before clearing
+INFO 2026-03-09 09:24:05,890 clear_cart_service 39030 8126307392 Successfully cleared cart for user 22. Deleted 1 items
+INFO 2026-03-09 09:24:06,130 clear_cart_service 39030 8126307392 Attempting to clear cart for user: 23
+DEBUG 2026-03-09 09:24:06,132 clear_cart_service 39030 8126307392 Found cart with ID: 23 for user 23
+DEBUG 2026-03-09 09:24:06,133 clear_cart_service 39030 8126307392 Cart contains 0 items before clearing
+INFO 2026-03-09 09:24:06,135 clear_cart_service 39030 8126307392 Successfully cleared cart for user 23. Deleted 0 items
+INFO 2026-03-09 09:24:06,377 remove_item_service 39030 8126307392 Attempting to remove item from cart for user: 24
+DEBUG 2026-03-09 09:24:06,379 remove_item_service 39030 8126307392 User 24 attempting to remove item 17 from cart
+DEBUG 2026-03-09 09:24:06,381 remove_item_service 39030 8126307392 Checking if item 17 exists in cart 24
+DEBUG 2026-03-09 09:24:06,382 remove_item_service 39030 8126307392 Found cart item with ID: 14 for item 17
+INFO 2026-03-09 09:24:06,383 remove_item_service 39030 8126307392 Successfully removed item 'Тестовый товар' (ID: 17) from cart for user 24
+WARNING 2026-03-09 09:24:06,392 log 39030 8126307392 Unauthorized: /cart/remove/
+INFO 2026-03-09 09:24:06,639 remove_item_service 39030 8126307392 Attempting to remove item from cart for user: 25
+DEBUG 2026-03-09 09:24:06,640 remove_item_service 39030 8126307392 User 25 attempting to remove item 999 from cart
+ERROR 2026-03-09 09:24:06,641 remove_item_service 39030 8126307392 Item not found with id: 999 for user 25
+WARNING 2026-03-09 09:24:06,641 log 39030 8126307392 Bad Request: /cart/remove/
+INFO 2026-03-09 09:24:06,880 update_cart_item_service 39030 8126307392 Attempting to update cart item for user: 26
+DEBUG 2026-03-09 09:24:06,881 update_cart_item_service 39030 8126307392 User 26 attempting to update cart item 19 to amount 5
+DEBUG 2026-03-09 09:24:06,883 update_cart_item_service 39030 8126307392 Found cart item with ID: 15 for user 26
+INFO 2026-03-09 09:24:06,884 update_cart_item_service 39030 8126307392 Successfully updated cart item 19 for user 26: amount changed from 3 to 5
+WARNING 2026-03-09 09:24:06,892 log 39030 8126307392 Unauthorized: /cart/update/
+INFO 2026-03-09 09:24:07,146 update_cart_item_service 39030 8126307392 Attempting to update cart item for user: 27
+DEBUG 2026-03-09 09:24:07,146 update_cart_item_service 39030 8126307392 User 27 attempting to update cart item 999 to amount 5
+WARNING 2026-03-09 09:24:07,149 update_cart_item_service 39030 8126307392 Cart item 999 not found for user 27
+WARNING 2026-03-09 09:24:07,149 log 39030 8126307392 Bad Request: /cart/update/
+WARNING 2026-03-09 09:24:07,729 log 39030 8126307392 Forbidden: /items/create/
+WARNING 2026-03-09 09:24:08,008 log 39030 8126307392 Bad Request: /items/create/
+WARNING 2026-03-09 09:24:08,487 log 39030 8126307392 Forbidden: /items/delete/
+WARNING 2026-03-09 09:24:08,724 log 39030 8126307392 Not Found: /items/delete/
+WARNING 2026-03-09 09:24:08,960 log 39030 8126307392 Bad Request: /items/delete/
+WARNING 2026-03-09 09:24:09,456 log 39030 8126307392 Forbidden: /items/update/
+WARNING 2026-03-09 09:24:09,692 log 39030 8126307392 Not Found: /items/update/
+INFO 2026-03-09 09:24:09,931 cart_list_service 39030 8126307392 Fetching cart items for user: 38
+DEBUG 2026-03-09 09:24:09,932 cart_list_service 39030 8126307392 Found cart with ID: 28 for user 38
+INFO 2026-03-09 09:24:09,933 cart_list_service 39030 8126307392 Found 2 items in cart for user 38
+DEBUG 2026-03-09 09:24:09,933 cart_list_service 39030 8126307392 Serialized 2 cart items for user 38
+INFO 2026-03-09 09:24:09,944 clear_cart_service 39030 8126307392 Attempting to clear cart for user: 38
+DEBUG 2026-03-09 09:24:09,945 clear_cart_service 39030 8126307392 Found cart with ID: 28 for user 38
+DEBUG 2026-03-09 09:24:09,946 clear_cart_service 39030 8126307392 Cart contains 2 items before clearing
+INFO 2026-03-09 09:24:09,947 clear_cart_service 39030 8126307392 Successfully cleared cart for user 38. Deleted 2 items
+INFO 2026-03-09 09:24:10,186 cart_list_service 39030 8126307392 Fetching cart items for user: 39
+DEBUG 2026-03-09 09:24:10,187 cart_list_service 39030 8126307392 Found cart with ID: 29 for user 39
+INFO 2026-03-09 09:24:10,189 cart_list_service 39030 8126307392 Found 0 items in cart for user 39
+DEBUG 2026-03-09 09:24:10,189 cart_list_service 39030 8126307392 Serialized 0 cart items for user 39
+INFO 2026-03-09 09:24:10,430 cart_list_service 39030 8126307392 Fetching cart items for user: 40
+DEBUG 2026-03-09 09:24:10,431 cart_list_service 39030 8126307392 Found cart with ID: 30 for user 40
+INFO 2026-03-09 09:24:10,432 cart_list_service 39030 8126307392 Found 2 items in cart for user 40
+DEBUG 2026-03-09 09:24:10,432 cart_list_service 39030 8126307392 Serialized 2 cart items for user 40
+INFO 2026-03-09 09:24:10,674 cart_list_service 39030 8126307392 Fetching cart items for user: 41
+DEBUG 2026-03-09 09:24:10,675 cart_list_service 39030 8126307392 Found cart with ID: 31 for user 41
+INFO 2026-03-09 09:24:10,677 cart_list_service 39030 8126307392 Found 2 items in cart for user 41
+DEBUG 2026-03-09 09:24:10,677 cart_list_service 39030 8126307392 Serialized 2 cart items for user 41
+INFO 2026-03-09 09:24:12,108 cart_list_service 39030 8126307392 Fetching cart items for user: 47
+DEBUG 2026-03-09 09:24:12,109 cart_list_service 39030 8126307392 Found cart with ID: 36 for user 47
+INFO 2026-03-09 09:24:12,114 cart_list_service 39030 8126307392 Found 2 items in cart for user 47
+DEBUG 2026-03-09 09:24:12,114 cart_list_service 39030 8126307392 Serialized 2 cart items for user 47
+INFO 2026-03-09 09:24:12,125 clear_cart_service 39030 8126307392 Attempting to clear cart for user: 47
+DEBUG 2026-03-09 09:24:12,126 clear_cart_service 39030 8126307392 Found cart with ID: 36 for user 47
+DEBUG 2026-03-09 09:24:12,127 clear_cart_service 39030 8126307392 Cart contains 2 items before clearing
+INFO 2026-03-09 09:24:12,128 clear_cart_service 39030 8126307392 Successfully cleared cart for user 47. Deleted 2 items
+INFO 2026-03-09 09:24:12,363 cart_list_service 39030 8126307392 Fetching cart items for user: 48
+DEBUG 2026-03-09 09:24:12,364 cart_list_service 39030 8126307392 Found cart with ID: 37 for user 48
+INFO 2026-03-09 09:24:12,365 cart_list_service 39030 8126307392 Found 0 items in cart for user 48
+DEBUG 2026-03-09 09:24:12,365 cart_list_service 39030 8126307392 Serialized 0 cart items for user 48
+WARNING 2026-03-09 09:24:12,366 log 39030 8126307392 Bad Request: /orders/create/
+INFO 2026-03-09 09:24:12,606 cart_list_service 39030 8126307392 Fetching cart items for user: 49
+DEBUG 2026-03-09 09:24:12,607 cart_list_service 39030 8126307392 Found cart with ID: 38 for user 49
+INFO 2026-03-09 09:24:12,608 cart_list_service 39030 8126307392 Found 2 items in cart for user 49
+DEBUG 2026-03-09 09:24:12,608 cart_list_service 39030 8126307392 Serialized 2 cart items for user 49
+WARNING 2026-03-09 09:24:12,610 log 39030 8126307392 Bad Request: /orders/create/
+WARNING 2026-03-09 09:24:21,313 log 39030 8126307392 Unauthorized: /users/login/
+WARNING 2026-03-09 09:24:21,549 log 39030 8126307392 Unauthorized: /users/login/
+WARNING 2026-03-09 09:24:21,792 log 39030 8126307392 Forbidden: /users/login/
+WARNING 2026-03-09 09:24:22,271 log 39030 8126307392 Bad Request: /users/logout/
+WARNING 2026-03-09 09:24:22,506 log 39030 8126307392 Bad Request: /users/logout/
+WARNING 2026-03-09 09:24:22,752 log 39030 8126307392 Bad Request: /users/logout/
+WARNING 2026-03-09 09:24:24,379 log 39030 8126307392 Bad Request: /users/register/
+WARNING 2026-03-09 09:24:24,385 log 39030 8126307392 Bad Request: /users/register/
+WARNING 2026-03-09 09:24:24,390 log 39030 8126307392 Bad Request: /users/register/
+WARNING 2026-03-09 09:24:24,396 log 39030 8126307392 Bad Request: /users/register/
+WARNING 2026-03-09 09:24:24,875 log 39030 8126307392 Bad Request: /users/balance/topup/
+WARNING 2026-03-09 09:24:25,111 log 39030 8126307392 Bad Request: /users/balance/topup/
+WARNING 2026-03-09 09:24:25,610 log 39030 8126307392 Unauthorized: /cart/
+WARNING 2026-03-09 09:24:25,612 log 39030 8126307392 Unauthorized: /cart/clear/
+WARNING 2026-03-09 09:24:25,614 log 39030 8126307392 Unauthorized: /items/create/
+WARNING 2026-03-09 09:24:25,616 log 39030 8126307392 Unauthorized: /orders/create/
+WARNING 2026-03-09 09:24:25,618 log 39030 8126307392 Unauthorized: /orders/list/
+WARNING 2026-03-09 09:24:25,621 log 39030 8126307392 Bad Request: /users/login/
+WARNING 2026-03-09 09:24:25,623 log 39030 8126307392 Bad Request: /users/login/
+WARNING 2026-03-09 09:24:25,624 log 39030 8126307392 Unauthorized: /users/logout/
+WARNING 2026-03-09 09:24:25,626 log 39030 8126307392 Unauthorized: /users/profile/
+WARNING 2026-03-09 09:24:25,628 log 39030 8126307392 Unauthorized: /users/balance/topup/
