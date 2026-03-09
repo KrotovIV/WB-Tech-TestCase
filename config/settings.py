@@ -155,12 +155,17 @@ LOGGING = {
         },
     },
     'loggers': {
-        'cart': {  # Логгер для приложения cart
+        'cart': {
             'handlers': ['console', 'file'],
             'level': 'DEBUG' if DEBUG else 'INFO',
             'propagate': False,
         },
-        'items': {  # Логгер для приложения items
+        'items': {
+            'handlers': ['console', 'file'],
+            'level': 'DEBUG' if DEBUG else 'INFO',
+            'propagate': False,
+        },
+        'orders': {  # Новый логгер для приложения orders
             'handlers': ['console', 'file'],
             'level': 'DEBUG' if DEBUG else 'INFO',
             'propagate': False,
